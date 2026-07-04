@@ -10,5 +10,7 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
     {
         builder.OwnsOne(c => c.ShippingAddress);
         builder.OwnsOne(c => c.BillingAddress);
+
+        builder.HasIndex(c => c.Email).IsUnique();
     }
 }

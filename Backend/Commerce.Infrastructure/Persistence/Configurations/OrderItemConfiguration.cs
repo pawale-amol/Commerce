@@ -8,7 +8,10 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
 {
     public void Configure(EntityTypeBuilder<OrderItem> builder)
     {
-        builder.OwnsOne(oi => oi.UnitPrice);
+        builder.OwnsOne(oi => oi.UnitPrice, unitPrice =>
+        {
+            unitPrice.Property(m => m.Amount).HasPrecision(18, 2);
+        });
         builder.Ignore(oi => oi.LineTotal);
     }
 }
