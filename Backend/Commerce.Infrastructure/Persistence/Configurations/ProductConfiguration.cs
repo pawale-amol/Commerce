@@ -14,5 +14,10 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         });
 
         builder.HasIndex(p => p.SKU).IsUnique();
+
+        builder.HasOne(p => p.Category)
+            .WithMany(c => c.Products)
+            .HasForeignKey(p => p.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
