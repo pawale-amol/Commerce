@@ -10,7 +10,7 @@ public class CreateProductRequest
     [Required, StringLength(200)]
     public required string Name { get; set; }
 
-    [Range(typeof(decimal), "0.01", "79228162514264337593543950335")]
+    [Range(typeof(decimal), "0.01", "9999999999999999.99")]
     public decimal Price { get; set; }
 
     [Required, StringLength(3, MinimumLength = 3)]
