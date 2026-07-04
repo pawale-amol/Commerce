@@ -13,6 +13,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             price.Property(m => m.Amount).HasPrecision(18, 2);
         });
 
+        builder.Property(p => p.SKU).HasMaxLength(50);
         builder.HasIndex(p => p.SKU).IsUnique();
 
         builder.HasOne(p => p.Category)
