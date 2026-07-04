@@ -11,6 +11,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.OwnsOne(p => p.Price, price =>
         {
             price.Property(m => m.Amount).HasPrecision(18, 2);
+            price.Property(m => m.Currency).HasMaxLength(3);
         });
 
         builder.Property(p => p.SKU).HasMaxLength(50);

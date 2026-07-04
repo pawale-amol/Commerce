@@ -11,6 +11,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.OwnsOne(o => o.TotalAmount, total =>
         {
             total.Property(m => m.Amount).HasPrecision(18, 2);
+            total.Property(m => m.Currency).HasMaxLength(3);
         });
         builder.OwnsOne(o => o.ShippingAddress);
 

@@ -11,6 +11,7 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
         builder.OwnsOne(oi => oi.UnitPrice, unitPrice =>
         {
             unitPrice.Property(m => m.Amount).HasPrecision(18, 2);
+            unitPrice.Property(m => m.Currency).HasMaxLength(3);
         });
         builder.Ignore(oi => oi.LineTotal);
     }
