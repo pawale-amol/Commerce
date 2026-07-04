@@ -21,7 +21,7 @@ public class Customer : BaseEntity
     {
         FirstName = firstName;
         LastName = lastName;
-        Email = email;
+        Email = email.Trim().ToLowerInvariant();
     }
 
     protected Customer() { }
