@@ -9,7 +9,7 @@ public class CommerceDbContextFactory : IDesignTimeDbContextFactory<CommerceDbCo
     public CommerceDbContext CreateDbContext(string[] args)
     {
         var config = new ConfigurationBuilder()
-            .AddUserSecrets("1ca86958-b2ad-4205-8d26-247deba91573")
+            .AddUserSecrets<CommerceDbContextFactory>()
             .Build();
 
         var connectionString = config.GetConnectionString("DefaultConnection")
