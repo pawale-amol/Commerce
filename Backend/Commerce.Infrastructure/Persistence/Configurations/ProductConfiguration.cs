@@ -16,6 +16,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 
         builder.Property(p => p.SKU).HasMaxLength(50);
         builder.HasIndex(p => p.SKU).IsUnique();
+        builder.Property(p => p.Name).HasMaxLength(200);
 
         builder.HasOne(p => p.Category)
             .WithMany(c => c.Products)
